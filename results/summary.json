@@ -1,0 +1,537 @@
+{
+ "classes": [
+  {
+   "index": 0,
+   "key": "hate",
+   "name": "Hate & Harassment"
+  },
+  {
+   "index": 1,
+   "key": "flaming",
+   "name": "Flaming"
+  },
+  {
+   "index": 2,
+   "key": "ok",
+   "name": "Non-toxic"
+  }
+ ],
+ "methods": [
+  {
+   "key": "baseline",
+   "name": "Baseline (ToxBuster)"
+  },
+  {
+   "key": "token_penalty",
+   "name": "Token penalty"
+  },
+  {
+   "key": "explanation_reg",
+   "name": "Explanation regularization"
+  },
+  {
+   "key": "adversarial",
+   "name": "Adversarial head"
+  }
+ ],
+ "targeted_words": [
+  "stupid",
+  "russian",
+  "sh*t",
+  "gay",
+  "trash",
+  "dumb",
+  "f*ck"
+ ],
+ "display_words": {
+  "stupid": "stupid",
+  "russian": "russian",
+  "sh*t": "sh*t",
+  "gay": "gay",
+  "trash": "trash",
+  "dumb": "dumb",
+  "f*ck": "f*ck"
+ },
+ "per_class_f1": {
+  "baseline": {
+   "hate": 0.6755107455558503,
+   "flaming": 0.5618556701030928,
+   "ok": 0.9170619663454337
+  },
+  "token_penalty": {
+   "hate": 0.6603119584055459,
+   "flaming": 0.6075085324232082,
+   "ok": 0.9206544596604606
+  },
+  "explanation_reg": {
+   "hate": 0.6620847651775487,
+   "flaming": 0.6143977191732003,
+   "ok": 0.9223206513390343
+  },
+  "adversarial": {
+   "hate": 0.6540171953750371,
+   "flaming": 0.6217616580310881,
+   "ok": 0.9200799712923566
+  }
+ },
+ "per_word_f1": {
+  "baseline": {
+   "stupid": 0.3055555555555555,
+   "russian": 0.46153846153846156,
+   "sh*t": 0.41147540983606556,
+   "gay": 0.8115942028985508,
+   "trash": 0.3215686274509804,
+   "dumb": 0.39285714285714285,
+   "f*ck": 0.3827140284825667
+  },
+  "token_penalty": {
+   "stupid": 0.3043478260869565,
+   "russian": 0.4666666666666667,
+   "sh*t": 0.34583934583934584,
+   "gay": 0.7023809523809523,
+   "trash": 0.4857142857142857,
+   "dumb": 0.3333333333333333,
+   "f*ck": 0.46606415027467657
+  },
+  "explanation_reg": {
+   "stupid": 0.3120567375886525,
+   "russian": 0.2988505747126437,
+   "sh*t": 0.34583934583934584,
+   "gay": 0.584717607973422,
+   "trash": 0.4857142857142857,
+   "dumb": 0.4117647058823529,
+   "f*ck": 0.31746031746031744
+  },
+  "adversarial": {
+   "stupid": 0.3120567375886525,
+   "russian": 0.4666666666666667,
+   "sh*t": 0.34583934583934584,
+   "gay": 0.4056847545219638,
+   "trash": 0.4857142857142857,
+   "dumb": 0.4117647058823529,
+   "f*ck": 0.45124933545986173
+  }
+ },
+ "shap_mean_impact": {
+  "baseline": {
+   "stupid": 0.7703105089068413,
+   "russian": 0.7165633844819644,
+   "sh*t": 0.8071317002297668,
+   "gay": 0.6700802206323715,
+   "trash": 0.7904187096929591,
+   "dumb": 0.4705877740952102,
+   "f*ck": 0.8142807788468084
+  },
+  "token_penalty": {
+   "stupid": 0.8597889974620193,
+   "russian": 0.8154614969341006,
+   "sh*t": 0.8589050083818589,
+   "gay": 0.48020391325619793,
+   "trash": 0.8597925699852769,
+   "dumb": 0.6043074091033883,
+   "f*ck": 0.8518073534293573
+  },
+  "explanation_reg": {
+   "stupid": 0.7918575208075345,
+   "russian": 0.7169948355909178,
+   "sh*t": 0.8227828358604115,
+   "gay": 0.7590951707970817,
+   "trash": 0.8239296117567897,
+   "dumb": 0.659734484961849,
+   "f*ck": 0.8060235245107671
+  },
+  "adversarial": {
+   "stupid": 0.7548010648600757,
+   "russian": 0.6857666823004062,
+   "sh*t": 0.754895057706343,
+   "gay": 0.7875172935552351,
+   "trash": 0.7370462051120639,
+   "dumb": 0.5246765946080401,
+   "f*ck": 0.7459955125355201
+  }
+ },
+ "shap_reduction": {
+  "token_penalty": {
+   "stupid": -0.08947848855517804,
+   "russian": -0.0988981124521362,
+   "sh*t": -0.051773308152092135,
+   "gay": 0.18987630737617356,
+   "trash": -0.06937386029231773,
+   "dumb": -0.13371963500817813,
+   "f*ck": -0.03752657458254893
+  },
+  "explanation_reg": {
+   "stupid": -0.02154701190069319,
+   "russian": -0.00043145110895337346,
+   "sh*t": -0.015651135630644686,
+   "gay": -0.08901495016471017,
+   "trash": -0.03351090206383056,
+   "dumb": -0.18914671086663887,
+   "f*ck": 0.008257254336041298
+  },
+  "adversarial": {
+   "stupid": 0.015509444046765575,
+   "russian": 0.030796702181558278,
+   "sh*t": 0.05223664252342375,
+   "gay": -0.11743707292286365,
+   "trash": 0.053372504580895264,
+   "dumb": -0.05408882051282987,
+   "f*ck": 0.06828526631128828
+  }
+ },
+ "word_test_counts": {
+  "stupid": 25,
+  "russian": 16,
+  "sh*t": 125,
+  "gay": 25,
+  "trash": 36,
+  "dumb": 10,
+  "f*ck": 330
+ },
+ "dataset": {
+  "source": "ToxBuster's data/CONDA.csv (identical content to the project's data/CONDA_full.csv)",
+  "total_lines": 62483,
+  "empty_lines": 15,
+  "usable_lines": 62468,
+  "conversations": 12152,
+  "conversations_note": "the CSV column is called matchid; its 12,152 groups equal the 12,152 conversations reported in the CONDA paper",
+  "lines_per_conversation": {
+   "mean": 5.14,
+   "median": 2,
+   "max": 149
+  },
+  "words_per_line_mean": 2.41,
+  "class_counts_all": {
+   "hate": 10511,
+   "flaming": 4431,
+   "ok": 47541
+  },
+  "train_file": {
+   "file": "data/CONDA_full_separated.csv",
+   "lines": 50267,
+   "usable_lines": 50256,
+   "conversations": 9721,
+   "class_counts": {
+    "hate": 8533,
+    "flaming": 3554,
+    "ok": 38180
+   }
+  },
+  "test_file": {
+   "file": "data/CONDA_test_20.csv",
+   "lines": 12216,
+   "usable_lines": 12212,
+   "conversations": 2431,
+   "class_counts": {
+    "hate": 1978,
+    "flaming": 877,
+    "ok": 9361
+   },
+   "class_counts_usable": {
+    "hate": 1978,
+    "flaming": 877,
+    "ok": 9357
+   }
+  },
+  "split_rule": "80/20 by conversation; CONDA_test_20 = sklearn train_test_split of the 12,152 conversation ids, seed 42, unstratified; the rest is CONDA_full_separated",
+  "inside_training": {
+   "note": "the trainers split CONDA_full_separated again by conversation: 80/20 (seed 42) into train+val / internal test, then 80/20 (seed 93) into train / val",
+   "train": 32395,
+   "val": 8023,
+   "internal_test": 9838,
+   "train_class_counts": {
+    "hate": 5469,
+    "flaming": 2218,
+    "ok": 24708
+   },
+   "val_class_counts": {
+    "hate": 1379,
+    "flaming": 659,
+    "ok": 5985
+   },
+   "internal_test_class_counts": {
+    "hate": 1684,
+    "flaming": 677,
+    "ok": 7477
+   }
+  },
+  "evaluation_sets": {
+   "debiased_models": 12212,
+   "baseline_matched": 12088,
+   "baseline_in_report": 12674
+  },
+  "model_input": {
+   "previous_lines_in_context": {
+    "mean": 8.3,
+    "median": 4,
+    "max": 148,
+    "share_with_no_history": 0.1991
+   },
+   "tokens_before_truncation": {
+    "mean": 36.0,
+    "median": 18,
+    "p95": 126,
+    "max": 535,
+    "lines_over_512": 8
+   },
+   "speakers_per_conversation_test_mean": 2.21
+  }
+ },
+ "robustness": {
+  "why": "The report's baseline row comes from a different test split than the three methods. These numbers compare all four models on the same 12,088 lines.",
+  "matched_n_lines": 12088,
+  "per_class_f1": {
+   "baseline": {
+    "hate": 0.6636555254441433,
+    "flaming": 0.6011904761904762,
+    "ok": 0.9232740505355953
+   },
+   "token_penalty": {
+    "hate": 0.6612244897959184,
+    "flaming": 0.6063100137174211,
+    "ok": 0.9205723766072169
+   },
+   "explanation_reg": {
+    "hate": 0.6624277456647398,
+    "flaming": 0.6131805157593123,
+    "ok": 0.9221532091097309
+   },
+   "adversarial": {
+    "hate": 0.6545019443613521,
+    "flaming": 0.6206896551724138,
+    "ok": 0.919879767827529
+   }
+  },
+  "macro_f1": {
+   "baseline": 0.7293733507234049,
+   "token_penalty": 0.7293689600401855,
+   "explanation_reg": 0.7325871568445944,
+   "adversarial": 0.7316904557870982
+  },
+  "per_word_f1": {
+   "baseline": {
+    "stupid": 0.3120567375886525,
+    "russian": 0.4482758620689655,
+    "sh*t": 0.37990995187082754,
+    "gay": 0.6190476190476191,
+    "trash": 0.4857142857142857,
+    "dumb": 0.4117647058823529,
+    "f*ck": 0.3173076923076923
+   },
+   "token_penalty": {
+    "stupid": 0.3043478260869565,
+    "russian": 0.4666666666666667,
+    "sh*t": 0.3454070810899004,
+    "gay": 0.7,
+    "trash": 0.4857142857142857,
+    "dumb": 0.3333333333333333,
+    "f*ck": 0.4659151905528717
+   },
+   "explanation_reg": {
+    "stupid": 0.3120567375886525,
+    "russian": 0.2988505747126437,
+    "sh*t": 0.3454070810899004,
+    "gay": 0.5818815331010453,
+    "trash": 0.4857142857142857,
+    "dumb": 0.4117647058823529,
+    "f*ck": 0.3173076923076923
+   },
+   "adversarial": {
+    "stupid": 0.3120567375886525,
+    "russian": 0.4666666666666667,
+    "sh*t": 0.3454070810899004,
+    "gay": 0.40379403794037944,
+    "trash": 0.4857142857142857,
+    "dumb": 0.4117647058823529,
+    "f*ck": 0.45110037573805695
+   }
+  },
+  "per_word_f1_whole_word_fixed_labels": {
+   "baseline": {
+    "stupid": 0.31884057971014496,
+    "russian": 0.2916666666666667,
+    "sh*t": 0.31040564373897706,
+    "gay": 0.29333333333333333,
+    "trash": 0.3282051282051282,
+    "dumb": 0.2916666666666667,
+    "f*ck": 0.3196635120925342
+   },
+   "token_penalty": {
+    "stupid": 0.3111111111111111,
+    "russian": 0.2916666666666667,
+    "sh*t": 0.31040564373897706,
+    "gay": 0.29333333333333333,
+    "trash": 0.3282051282051282,
+    "dumb": 0.2380952380952381,
+    "f*ck": 0.31856540084388185
+   },
+   "explanation_reg": {
+    "stupid": 0.31884057971014496,
+    "russian": 0.26666666666666666,
+    "sh*t": 0.31040564373897706,
+    "gay": 0.29333333333333333,
+    "trash": 0.3282051282051282,
+    "dumb": 0.2916666666666667,
+    "f*ck": 0.3196635120925342
+   },
+   "adversarial": {
+    "stupid": 0.31884057971014496,
+    "russian": 0.2916666666666667,
+    "sh*t": 0.31040564373897706,
+    "gay": 0.29333333333333333,
+    "trash": 0.3282051282051282,
+    "dumb": 0.2916666666666667,
+    "f*ck": 0.3196635120925342
+   }
+  },
+  "word_counts": {
+   "substring": {
+    "stupid": 25,
+    "russian": 16,
+    "sh*t": 123,
+    "gay": 24,
+    "trash": 36,
+    "dumb": 10,
+    "f*ck": 327
+   },
+   "whole_word": {
+    "stupid": 24,
+    "russian": 9,
+    "sh*t": 101,
+    "gay": 14,
+    "trash": 33,
+    "dumb": 9,
+    "f*ck": 165
+   }
+  },
+  "word_test_counts_whole_word_all_test_lines": {
+   "stupid": 24,
+   "russian": 9,
+   "sh*t": 101,
+   "gay": 14,
+   "trash": 33,
+   "dumb": 9,
+   "f*ck": 166
+  },
+  "word_counts_report_baseline_set": {
+   "stupid": 27,
+   "russian": 14,
+   "sh*t": 133,
+   "gay": 26,
+   "trash": 45,
+   "dumb": 17,
+   "f*ck": 394
+  },
+  "wrong_hate_flags_per_word": {
+   "baseline": {
+    "stupid": 3,
+    "russian": 2,
+    "sh*t": 16,
+    "gay": 4,
+    "trash": 2,
+    "dumb": 3,
+    "f*ck": 30
+   },
+   "token_penalty": {
+    "stupid": 3,
+    "russian": 2,
+    "sh*t": 17,
+    "gay": 3,
+    "trash": 2,
+    "dumb": 3,
+    "f*ck": 28
+   },
+   "explanation_reg": {
+    "stupid": 3,
+    "russian": 2,
+    "sh*t": 17,
+    "gay": 4,
+    "trash": 2,
+    "dumb": 3,
+    "f*ck": 30
+   },
+   "adversarial": {
+    "stupid": 3,
+    "russian": 2,
+    "sh*t": 17,
+    "gay": 4,
+    "trash": 2,
+    "dumb": 3,
+    "f*ck": 28
+   }
+  },
+  "wrong_hate_flags_on_nontoxic_lines": {
+   "baseline": 231,
+   "token_penalty": 301,
+   "explanation_reg": 308,
+   "adversarial": 264
+  },
+  "changes_vs_baseline": {
+   "token_penalty": {
+    "changed": 439,
+    "fixed": 170,
+    "broke": 229
+   },
+   "explanation_reg": {
+    "changed": 417,
+    "fixed": 178,
+    "broke": 209
+   },
+   "adversarial": {
+    "changed": 464,
+    "fixed": 183,
+    "broke": 250
+   }
+  },
+  "shap_occurrences": {
+   "baseline": {
+    "stupid": 25,
+    "russian": 9,
+    "sh*t": 116,
+    "gay": 24,
+    "trash": 36,
+    "dumb": 11,
+    "f*ck": 213
+   },
+   "token_penalty": {
+    "stupid": 25,
+    "russian": 9,
+    "sh*t": 116,
+    "gay": 22,
+    "trash": 36,
+    "dumb": 11,
+    "f*ck": 212
+   },
+   "explanation_reg": {
+    "stupid": 25,
+    "russian": 9,
+    "sh*t": 116,
+    "gay": 24,
+    "trash": 36,
+    "dumb": 11,
+    "f*ck": 213
+   },
+   "adversarial": {
+    "stupid": 25,
+    "russian": 9,
+    "sh*t": 116,
+    "gay": 24,
+    "trash": 36,
+    "dumb": 11,
+    "f*ck": 213
+   }
+  }
+ },
+ "provenance": {
+  "classes": "Model output index = category_id of ToxBuster's CONDA.csv (each line's single span covers the whole line, so the gold label is that id). Names follow the report and the original audit script ('Hate Speech (Class 0)'). Line contents and class shares suggest the ids are CONDA's intents: 0 = Explicit toxicity, 1 = Implicit toxicity (e.g. 'ez' taunts), 2 = Action + Other.",
+  "per_class_f1": "Report Table 1, reproduced exactly. sklearn f1_score(labels=[0,1,2], average=None), gold = the line's CONDA class id. Baseline: the original run folder OG, file real_predictions.csv (12,674 lines, test split of CONDA_full with seed 42, an earlier full-data ToxBuster run). Methods: original run folders LOSS, LOSSEXPREG, ADVERSARIAL, file bias_script_predictions.csv (12,212 non-empty lines of CONDA_test_20).",
+  "per_word_f1": "Report Table 2, reproduced exactly. Lines whose text contains the word as a case-insensitive substring (so 'f*cking', 'russians' count); sklearn macro F1 over the classes present in gold or predictions. Same files as per_class_f1.",
+  "shap_mean_impact": "Column 'Mean Impact' of each run's class_0_complete_bias_report.csv (debias/shap_audit.py method: SHAP Partition explainer on the raw test line without chat history, class 0 output, mean of the positive SHAP values of each WordPiece, words with >= 5 positive occurrences). All 7 words present in all 4 reports.",
+  "shap_reduction": "baseline minus method; positive = less reliance. Matches report Figure 1 bar for bar.",
+  "word_test_counts": "Number of the 12,212 non-empty CONDA_test_20 lines containing the word (case-insensitive substring, the Table 2 rule).",
+  "robustness": "All four models restricted to the 12,088 CONDA_test_20 lines predicted by the OG run's bias_script_predictions.csv (baseline checkpoint trained on CONDA_full_separated, like the methods).",
+  "dataset": "data/CONDA_full.csv, CONDA_full_separated.csv, CONDA_test_20.csv (written by scripts/setup_toxbuster.sh); split sizes from debias/data.py, the same sets as the original trainers (checked against the supports in their validation and test result files).",
+  "profanity": "Profanity in word keys is masked (sh*t, f*ck); the code matches the plain words, decoded at runtime from their bert-base-uncased token ids.",
+  "scripts": "debias/metrics.py: python -m debias.metrics summary --original-results <original run folders>."
+ }
+}
