@@ -106,6 +106,8 @@ def build(summary: dict):
                      label=style.METHOD_SHORT[m]) for m in METHODS]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.035, 0.895), ncol=3, frameon=False,
                fontsize=12.5, handlelength=2.2, handleheight=1.1, columnspacing=2.2)
+    fig.text(0.04, 0.047, "Noise: each value has a standard error of about 0.015 (f*ck) to 0.075 (dumb). Only the "
+                          "adversarial head on f*ck, and probably sh*t, clearly beats it.", fontsize=10.5, color=style.hex_color(INK))
     fig.text(0.04, 0.022, "SHAP audit: each test line explained alone (no chat history), mean of the positive "
                           "SHAP values of each word piece. Occurrences: baseline, positive values only.",
              fontsize=10.5, color=style.hex_color(INK_2))
