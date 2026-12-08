@@ -42,8 +42,8 @@ same data and scored on the same 12,088 test lines, per-class F1 changes by at m
 flagged as hate rise (231 to 264-308), and only 13 of the 543 test lines that contain a targeted
 word change prediction under any method. On the SHAP audit, the adversarial head lowers the
 baseline's reliance on the two profanity tokens (f\*ck by 0.068 and sh\*t by 0.052 of mean
-impact, the only shifts clearly larger than the audit's sampling noise); its other shifts,
-"gay" and "dumb" upwards included, are within that noise. The token penalty, if anything,
+impact; the f\*ck drop, and probably the sh\*t one, is clearly larger than the audit's sampling
+noise); its other shifts, "gay" and "dumb" upwards included, are within that noise. The token penalty, if anything,
 raises reliance on most words. The report's headline numbers (Flaming +0.05, "gay" F1 0.81 to
 0.41) partly come from a baseline scored on a different test split (see [Results](#results)).
 Changing the objective moved what the model relies on a little, and what it predicts hardly at
