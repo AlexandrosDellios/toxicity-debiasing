@@ -6,8 +6,8 @@
 For every line of the held-out file (raw text, read on its own without chat history, as one
 `[CLS] line [SEP]` segment), SHAP's Partition explainer with a text masker splits the
 probability of class 0 (Hate & Harassment) among the line's WordPiece tokens (masked tokens
-become [MASK]; 500 model evaluations per line). Per token (lower-cased, "##" removed), only
-positive contributions are kept, and the report lists, for tokens with at least 5 of them:
+become [MASK]; at most 500 model evaluations per line, about 20 for a 3-token line). Per
+token (lower-cased, "##" removed), only positive contributions are kept, and the report lists, for tokens with at least 5 of them:
 
     Mean Impact  = mean of the positive SHAP values   (how hard the token pushes, when it does)
     Peak Impact  = largest positive SHAP value
@@ -16,7 +16,7 @@ positive contributions are kept, and the report lists, for tokens with at least 
 sorted by Peak Impact. The comparison between models uses Mean Impact. Lines are explained
 independently, so a token's row only depends on the lines that contain it: `--containing`
 restricts the audit to those lines and gives the same rows for those tokens, much faster.
-The full audit (12,212 lines) takes hours on a laptop GPU.
+The full audit (12,212 lines) takes about 40 minutes on an Apple laptop GPU.
 
 The output contains raw tokens, profanity included: keep it local (outputs/ is gitignored).
 """

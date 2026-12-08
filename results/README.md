@@ -19,8 +19,13 @@ this file byte for byte.
 | `shap_mean_impact`, `shap_reduction` | SHAP Mean Impact on class 0 per word, and baseline minus method (report Figure 1) | `<run>/class_0_complete_bias_report.csv` (the audit in `debias/shap_audit.py`) |
 | `word_test_counts` | held-out lines containing each word | held-out test file |
 | `dataset` | CONDA sizes, class counts, split sizes, input lengths | `data/` as written by `scripts/setup_toxbuster.sh` |
-| `robustness` | all four models on the same 12,088 lines, with the baseline trained on the same data as the methods (`OG/bias_script_predictions.csv`): per-class and macro F1, per-word F1 (also whole-word with fixed labels), wrong Hate flags, lines changed / fixed / broken vs the baseline, SHAP occurrences | prediction files above |
+| `robustness` | all four models on the same 12,088 lines, with the baseline run recorded as trained on the same 80 % file as the methods (`OG_on80` in the original audit script; `OG/bias_script_predictions.csv`): per-class and macro F1, per-word F1 (also whole-word with fixed labels), wrong Hate flags, lines changed / fixed / broken vs the baseline, SHAP occurrences | prediction files above |
 | `provenance` | one line per block | |
+
+`examples.json` holds the nine test lines the figures draw: masked text, gold label, which
+targeted words the line contains (substring rule), the speaker's team and slot, and the four
+models' saved predictions. Only "stop trash talking" keeps its chat history (three short lines),
+because the explainer figure shows it. The quoted lines are CONDA chat (CC BY-SA 4.0).
 
 Word keys are masked (`sh*t`, `f*ck`); the code matches the plain words, decoded at runtime from
 their token ids.

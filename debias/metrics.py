@@ -342,10 +342,14 @@ def main():
     s.add_argument("--original-results", type=Path, required=True)
     s.add_argument("--data", type=Path, default=data.DATA_DIR)
     s.add_argument("--out", type=Path, default=data.upstream.REPO_ROOT / "results" / "summary.json")
-    s.add_argument("--plain-keys", action="store_true", help="unmasked words as keys (local use only)")
+    s.add_argument("--plain-keys", action="store_true",
+                   help="unmasked words as keys (local use only: --out must be in outputs/ or outside the repo)")
     a = ap.parse_args()
 
     if a.cmd == "summary":
+        root, out = data.upstream.REPO_ROOT.resolve(), a.out.resolve()
+        if a.plain_keys and root in out.parents and (root / "outputs") not in out.parents:
+            ap.error("--plain-keys writes unmasked words: pass an --out in outputs/ (gitignored) or outside the repo")
         write_json(build_summary(a.original_results, a.data, a.plain_keys), a.out)
         print("wrote", a.out)
         return

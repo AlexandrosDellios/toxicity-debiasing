@@ -7,6 +7,14 @@ checkpoints/
 runs/
 outputs/
 *.pt
+*.bin
+*.safetensors
+# wherever they are written: prediction files carry per-line CONDA labels, SHAP reports raw tokens
+*.csv
+*.pkl
+
+# local copies of the figure fonts (scripts/figures/README.md)
+scripts/figures/fonts/
 
 # Python
 __pycache__/

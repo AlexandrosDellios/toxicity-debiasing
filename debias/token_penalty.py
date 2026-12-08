@@ -2,7 +2,8 @@
 
     loss = mean_i( w_i * CE_i ),   w_i = 5 if sample i contains a targeted token, else 1
 
-The idea is to make mistakes on trigger-word samples five times as expensive, so the model
+Every flagged sample is up-weighted, right or wrong; since a confident correct prediction has a
+small loss, the extra weight mostly lands on mistakes on trigger-word samples, so the model
 cannot get away with "trigger word => Hate". It looks only at token ids, not at how the model
 uses them, which makes it the simplest control for the two other methods. The mean is over
 the batch (not a weighted mean), and gradient clipping at norm 1 applies afterwards, as in

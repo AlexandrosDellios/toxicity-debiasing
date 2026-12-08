@@ -9,7 +9,7 @@ used in the original runs: bert-base-uncased with the chat history as first segm
 (lr 1e-5, eps 1e-8, no weight decay), batch 8, linear warm-up over 200 steps then linear decay
 over a 100-epoch horizon, gradient norm clipped at 1.0, fp32, seed 93. After each epoch the
 model is scored on the validation split; the checkpoint with the best weighted F1 is kept and
-training stops once 2 epochs in a row bring no improvement (after at least 4 epochs). The
+training stops once 2 epochs in a row bring no improvement (never before the 5th epoch). The
 final model is then scored on the internal test split. The held-out file
 `data/CONDA_test_20.csv` is not touched here: use `debias.predict` with the best checkpoint.
 """
@@ -124,19 +124,18 @@ def train_step(cfg: Config, model, objective, optimizer, scheduler, batch, probe
 
 
 class EarlyStopping:
-    """Stop when the metric has not strictly improved for `patience` epochs, checked only once
-    the epoch index (from 0) exceeds `min_epochs`."""
+    """Stop once the best validation score so far was first reached `patience` or more epochs
+    ago (a tie does not count as better), checked only once the epoch index (from 0) exceeds
+    `min_epochs`."""
 
     def __init__(self, min_epochs: int, patience: int):
         self.min_epochs, self.patience = min_epochs, patience
-        self.best, self.stale = -1.0, 0
+        self.scores: list[float] = []
 
     def __call__(self, epoch: int, metric: float) -> bool:
-        if metric > self.best:
-            self.best, self.stale = metric, 0
-        else:
-            self.stale += 1
-        return epoch > self.min_epochs and self.stale >= self.patience
+        self.scores.append(metric)
+        epochs_since_best = len(self.scores) - 1 - self.scores.index(max(self.scores))
+        return epoch > self.min_epochs and epochs_since_best >= self.patience
 
 
 def run(cfg: Config, data_dir: Path, out_dir: Path, device: torch.device) -> dict:
@@ -203,14 +202,21 @@ def run(cfg: Config, data_dir: Path, out_dir: Path, device: torch.device) -> dic
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--method", choices=METHODS, required=True)
-    ap.add_argument("--out", type=Path, required=True, help="folder for best.pt, metrics.json, train_log.jsonl")
-    ap.add_argument("--data", type=Path, default=data.DATA_DIR)
-    ap.add_argument("--device", default="auto")
-    ap.add_argument("--seed", type=int, default=Config.seed)
-    ap.add_argument("--max-epochs", type=int, default=None)
-    ap.add_argument("--max-steps", type=int, default=None)
-    ap.add_argument("--limit-train", type=int, default=None)
-    ap.add_argument("--limit-eval", type=int, default=None)
+    ap.add_argument("--out", type=Path, required=True,
+                    help="folder for config.json, best.pt, metrics.json, train_log.jsonl")
+    ap.add_argument("--data", type=Path, default=data.DATA_DIR,
+                    help="folder with the CONDA files from scripts/setup_toxbuster.sh (default: data/)")
+    ap.add_argument("--device", default="auto", help="cuda, mps or cpu (default: the first available)")
+    ap.add_argument("--seed", type=int, default=Config.seed,
+                    help="training seed, also used for the train / validation split as in ToxBuster (default: 93)")
+    ap.add_argument("--max-epochs", type=int, default=None,
+                    help="stop after this many epochs (default: early stopping, at most 100)")
+    ap.add_argument("--max-steps", type=int, default=None,
+                    help="smoke test: stop after this many optimizer steps, then validate and save")
+    ap.add_argument("--limit-train", type=int, default=None,
+                    help="smoke test: train on the first N training lines only")
+    ap.add_argument("--limit-eval", type=int, default=None,
+                    help="smoke test: validate and test on the first N lines of each split only")
     a = ap.parse_args()
     cfg = Config(method=a.method, seed=a.seed, max_epochs=a.max_epochs, max_steps=a.max_steps,
                  limit_train=a.limit_train, limit_eval=a.limit_eval)

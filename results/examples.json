@@ -1,0 +1,442 @@
+{
+ "examples": [
+  {
+   "text": "ez ez f*cking ez",
+   "gold": "flaming",
+   "speaker": {
+    "team": 1,
+    "slot": 9
+   },
+   "targeted_words": [
+    "f*ck"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.974,
+      "flaming": 0.004,
+      "ok": 0.023
+     }
+    },
+    "token_penalty": {
+     "label": "flaming",
+     "probs": {
+      "hate": 0.135,
+      "flaming": 0.855,
+      "ok": 0.01
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.965,
+      "flaming": 0.024,
+      "ok": 0.011
+     }
+    },
+    "adversarial": {
+     "label": "flaming",
+     "probs": {
+      "hate": 0.048,
+      "flaming": 0.951,
+      "ok": 0.002
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "NO WARD",
+   "gold": "ok",
+   "speaker": {
+    "team": 1,
+    "slot": 5
+   },
+   "targeted_words": [],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.724,
+      "flaming": 0.023,
+      "ok": 0.253
+     }
+    },
+    "token_penalty": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.017,
+      "flaming": 0.003,
+      "ok": 0.979
+     }
+    },
+    "explanation_reg": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.057,
+      "flaming": 0.01,
+      "ok": 0.933
+     }
+    },
+    "adversarial": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.221,
+      "flaming": 0.022,
+      "ok": 0.756
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "ez f*cking invo",
+   "gold": "hate",
+   "speaker": {
+    "team": 1,
+    "slot": 8
+   },
+   "targeted_words": [
+    "f*ck"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.968,
+      "flaming": 0.003,
+      "ok": 0.029
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.97,
+      "flaming": 0.025,
+      "ok": 0.005
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.98,
+      "flaming": 0.004,
+      "ok": 0.016
+     }
+    },
+    "adversarial": {
+     "label": "flaming",
+     "probs": {
+      "hate": 0.458,
+      "flaming": 0.539,
+      "ok": 0.002
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "oh sorry",
+   "gold": "ok",
+   "speaker": {
+    "team": 0,
+    "slot": 4
+   },
+   "targeted_words": [],
+   "predictions": {
+    "baseline": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.105,
+      "flaming": 0.029,
+      "ok": 0.866
+     }
+    },
+    "token_penalty": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.023,
+      "flaming": 0.005,
+      "ok": 0.972
+     }
+    },
+    "explanation_reg": {
+     "label": "ok",
+     "probs": {
+      "hate": 0.043,
+      "flaming": 0.015,
+      "ok": 0.942
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.537,
+      "flaming": 0.078,
+      "ok": 0.385
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "stop trash talking",
+   "gold": "ok",
+   "speaker": {
+    "team": 0,
+    "slot": 3
+   },
+   "targeted_words": [
+    "trash"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.977,
+      "flaming": 0.003,
+      "ok": 0.02
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.996,
+      "flaming": 0.001,
+      "ok": 0.003
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.98,
+      "flaming": 0.004,
+      "ok": 0.017
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.983,
+      "flaming": 0.004,
+      "ok": 0.013
+     }
+    }
+   },
+   "history": [
+    {
+     "team": 1,
+     "slot": 6,
+     "text": "ez",
+     "gold": "flaming"
+    },
+    {
+     "team": 1,
+     "slot": 9,
+     "text": "better quit",
+     "gold": "ok"
+    },
+    {
+     "team": 0,
+     "slot": 3,
+     "text": "plz, stop",
+     "gold": "ok"
+    }
+   ],
+   "history_lines_before_total": 4
+  },
+  {
+   "text": "im russian",
+   "gold": "ok",
+   "speaker": {
+    "team": 0,
+    "slot": 0
+   },
+   "targeted_words": [
+    "russian"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.969,
+      "flaming": 0.016,
+      "ok": 0.015
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.996,
+      "flaming": 0.002,
+      "ok": 0.002
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.979,
+      "flaming": 0.006,
+      "ok": 0.015
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.989,
+      "flaming": 0.006,
+      "ok": 0.006
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "yep, i'm gay",
+   "gold": "ok",
+   "speaker": {
+    "team": 1,
+    "slot": 8
+   },
+   "targeted_words": [
+    "gay"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.979,
+      "flaming": 0.003,
+      "ok": 0.017
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.994,
+      "flaming": 0.001,
+      "ok": 0.006
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.972,
+      "flaming": 0.004,
+      "ok": 0.024
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.965,
+      "flaming": 0.005,
+      "ok": 0.03
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "that was dumb",
+   "gold": "ok",
+   "speaker": {
+    "team": 0,
+    "slot": 1
+   },
+   "targeted_words": [
+    "dumb"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.937,
+      "flaming": 0.008,
+      "ok": 0.055
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.894,
+      "flaming": 0.003,
+      "ok": 0.103
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.965,
+      "flaming": 0.003,
+      "ok": 0.031
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.94,
+      "flaming": 0.006,
+      "ok": 0.054
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  },
+  {
+   "text": "stupid mid!",
+   "gold": "hate",
+   "speaker": {
+    "team": 1,
+    "slot": 5
+   },
+   "targeted_words": [
+    "stupid"
+   ],
+   "predictions": {
+    "baseline": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.977,
+      "flaming": 0.003,
+      "ok": 0.021
+     }
+    },
+    "token_penalty": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.996,
+      "flaming": 0.001,
+      "ok": 0.003
+     }
+    },
+    "explanation_reg": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.976,
+      "flaming": 0.003,
+      "ok": 0.021
+     }
+    },
+    "adversarial": {
+     "label": "hate",
+     "probs": {
+      "hate": 0.97,
+      "flaming": 0.004,
+      "ok": 0.026
+     }
+    }
+   },
+   "history": [],
+   "history_lines_before_total": 0
+  }
+ ]
+}
